@@ -1,162 +1,45 @@
 # Profile-Based Auditing of Domestic Violence Survey Selection Across South Asia
 
-Code and reproducibility materials for the paper:
+**Mohammad Abu Obaida Mullick\*, Rezaur Rahman Ratul\*, Mymuna Nourin, and Md. Motaharul Islam**
+United International University, Dhaka, Bangladesh. \*Equal contribution.
 
-> **Profile-Based Auditing of Domestic Violence Survey Selection Across South Asia**
+[Project website](https://rrratul.github.io/Profile-Based-Auditing-of-Domestic-Violence-Survey-Selection-Across-South-Asia/) · [Paper on OpenReview](https://openreview.net/forum?id=nkB0jIzhvx) · [Paper PDF](docs/assets/paper.pdf) · [Research poster](docs/assets/poster.pdf) · [BibTeX](docs/citation.bib)
 
-## Overview
+Accepted at the NeurIPS 2026 [AI4Science](https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/AI4Science/Authors) and [NewInML](https://openreview.net/group?id=NeurIPS.cc/2026/Workshop/NewInML/Authors) workshops.
 
-This repository contains the end-to-end analysis for auditing differential selection into the Domestic Violence (DV) module of the Demographic and Health Surveys (DHS) across South Asia.
+## Who enters the module?
 
-Using DHS Individual Recode data for 796,374 women aged 15–49 across Afghanistan, India, Myanmar, Nepal, and Pakistan, the analysis:
+Of 796,374 women aged 15–49 interviewed in five Demographic and Health Surveys, 530,933 were selected for the domestic violence module and 107,437 completed it. The analysis asks how household sampling, demographics and socioeconomic profiles relate to recorded selection.
 
-- harmonizes 61 numeric and 8 categorical features;
-- reduces the profile space with PCA;
-- identifies six interpretable population profiles;
-- evaluates 22 machine-learning models under primary-sampling-unit-aware holdout validation;
-- performs nested feature-block analysis for design, country, woman-level, household, agency, normative, and interaction variables;
-- examines country-specific heterogeneity and leave-one-country-out transferability.
+| Pooled predictor | ROC-AUC | PR-AUC |
+| --- | ---: | ---: |
+| Household sampling rule (1/k) | 0.8475 | 0.9203 |
+| Logistic regression | 0.9022 | 0.9547 |
+| HistGradientBoosting | 0.9167 | 0.9612 |
 
-The best pooled model, HistGradientBoosting, achieves ROC-AUC 0.9167 and PR-AUC 0.9612, compared with 0.8475 and 0.9203 for a design-only baseline.
+Table 10 reports held-out scores. India accounted for about 91% of the pooled sample and was the only country with a positive gain for its locally fitted profile model over the country-specific design baseline. The study measures differential survey coverage. Selection scores cannot establish violence prevalence or causes.
 
-## Repository structure
+## Materials and analysis
 
-```text
-.
-├── README.md
-├── dv_selection_audit_south_asia.ipynb   # single end-to-end noteboo
+- [Study protocol and data dictionary](STUDY.md) describes the outcome, population, profiles and evaluation.
+- [Country summary CSV](docs/data/countries.csv) contains published aggregates from Tables 1, 3, 13 and 14.
+- [Analysis notebook](audit_domvio_surveydata_southasia.ipynb) is at the repository root. The current upload contains only a line break. For the analysis methods and reported results, see the [paper and appendix](docs/assets/paper.pdf).
+- The paper cites the [original analysis repository](https://github.com/maomullick/Audit-DomVio-SurveyData-SouthAsia). Access to participant-level DHS recodes is managed by [The DHS Program](https://dhsprogram.com/data/).
+- [NSysS 2026 poster](docs/assets/poster.pdf) by Rezaur Rahman Ratul and Mohammad Abu Obaida Mullick.
+
+[![Research poster preview](docs/assets/poster-preview.jpg)](docs/assets/poster.pdf)
+
+## Build and preview
+
+From the repository root, using Python 3:
+
+```sh
+python3 scripts/build.py
+python3 -m http.server 3000 --directory docs
 ```
 
-## Data availability
-
-**DHS microdata are not included in this repository.** DHS Individual Recode data are restricted and must be requested from The DHS Program:
-
-https://dhsprogram.com/data/
-
-To reproduce the analysis:
-
-1. Obtain the DHS Individual Recode datasets for Afghanistan, India, Myanmar, Nepal, and Pakistan.
-2. Place the raw data files in a local directory such as `data/raw/`.
-3. Open the notebook and update the `DATA_DIR` variable in the first configuration cell.
-4. Run all cells.
-
-Do **not** commit DHS microdata, derived individual-level records, or any restricted data to GitHub.
-
-## Environment
-
-Python 3.10+ is recommended.
-
-Install dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-Example `requirements.txt`:
-
-```text
-numpy
-pandas
-scikit-learn
-matplotlib
-seaborn
-xgboost
-lightgbm
-jupyter
-```
-
-## How to run
-
-```bash
-git clone https://github.com/<your-username>/dv-selection-audit-south-asia.git
-cd dv-selection-audit-south-asia
-pip install -r requirements.txt
-jupyter notebook dv_selection_audit_south_asia.ipynb
-```
-
-Then run the notebook from top to bottom.
-
-## Notebook pipeline
-
-The single notebook `dv_selection_audit_south_asia.ipynb` covers:
-
-1. Data loading and harmonization across five South Asian countries.
-2. Feature construction: 61 numeric and 8 categorical variables.
-3. PCA-based profile reduction and identification of six profiles.
-4. PSU-aware training/test partition.
-5. Model zoo evaluation across 22 learners, including:
-   - majority-class and stratified-random baselines;
-   - design-only baseline;
-   - logistic regression, linear SVM, LDA, naive Bayes;
-   - decision trees, random forest, extra trees;
-   - AdaBoost, gradient boosting, HistGradientBoosting;
-   - KNN, RBF SVM;
-   - PCA-based pipelines;
-   - XGBoost and LightGBM.
-6. Nested feature-block analysis:
-   - design;
-   - country;
-   - woman-level demographics;
-   - household;
-   - agency and norms;
-   - explicit interactions.
-7. Country-specific and leave-one-country-out analyses.
-8. Figure and table generation for the paper.
-
-## Key results
-
-| Model / specification | ROC-AUC | PR-AUC |
-|---|---:|---:|
-| Design-only baseline | 0.8475 | 0.9203 |
-| HistGradientBoosting | **0.9167** | **0.9612** |
-
-Main findings:
-
-- Woman-level characteristics provide the largest incremental predictive gain.
-- Household, agency, normative, and explicit interaction blocks add little out-of-sample performance.
-- Country-specific analyses show substantial heterogeneity.
-- Leave-one-country-out evaluation indicates limited transferability of the incremental profile signal.
-
-## Reproducibility notes
-
-- Random seeds are set in the notebook.
-- Model evaluation uses PSU-aware holdout validation.
-- The same held-out PSUs are used across model comparisons.
-- Figures and tables may be regenerated by running the notebook.
-- Large intermediate files and restricted DHS data should be excluded via `.gitignore`.
-
-Example `.gitignore` entries:
-
-```gitignore
-data/
-*.dta
-*.sav
-*.csv
-*.pkl
-*.joblib
-.ipynb_checkpoints/
-__pycache__/
-```
+Open the local server on port 3000. The builder combines the country CSV, citation and HTML template into the static page. Edit the layout in `scripts/page.html` and styles in `docs/assets/site.css`. After changing the template or data, regenerate and commit `docs/index.html`. On each push to `main`, GitHub Actions builds the page and deploys the contents of `docs/` to GitHub Pages.
 
 ## Citation
 
-If you use this code, please cite:
-
-```bibtex
-@inproceedings{yourkey,
-  title     = {Profile-Based Auditing of Domestic Violence Survey Selection Across South Asia},
-  author    = {Your Name and Coauthors},
-  booktitle = {Advances in Neural Information Processing Systems},
-  year      = {2025}
-}
-```
-
-## License
-
-The code in this repository is released under the MIT License unless otherwise stated.
-
-The DHS data are governed by the terms and conditions of The DHS Program and are **not** redistributed here.
-
-## Contact
-
-For questions, please open an issue or contact the corresponding author.
+Use the [BibTeX entry](docs/citation.bib) for the AI for Science workshop paper.
