@@ -25,13 +25,13 @@ Table 10 reports held-out scores. India accounted for about 91% of the pooled sa
 - [Country summary CSV](data/countries.csv) contains published aggregates from Tables 1, 3, 13 and 14.
 - [Analysis notebook](audit_domvio_surveydata_southasia.ipynb) is at the repository root. The current upload contains only a line break. For the analysis methods and reported results, see the [paper and appendix](assets/paper.pdf).
 - The paper cites the [original analysis repository](https://github.com/maomullick/Audit-DomVio-SurveyData-SouthAsia). Access to participant-level DHS recodes is managed by [The DHS Program](https://dhsprogram.com/data/).
-- [NSysS 2026 poster](assets/poster.pdf) by Rezaur Rahman Ratul and Mohammad Abu Obaida Mullick.
+- [NeurIPS 2026 poster](assets/poster.pdf) by Rezaur Rahman Ratul and Mohammad Abu Obaida Mullick.
 
 [![Research poster preview](assets/poster-preview.jpg)](assets/poster.pdf)
 
 ## Edit and preview the website
 
-Open [docs/index.html](index.html) from a local checkout in your browser. Edit that file for page content and [site.css](assets/site.css) for styling. The HTML edition includes the full text, numbered tables, references, and appendices A–J. Figures link to full-resolution images in `docs/assets/figures/`.
+Open [index.html](index.html) from a local checkout in your browser. Edit that file for page content and [site.css](assets/site.css) for styling. The HTML edition includes the full text, numbered tables, references, and appendices A–J. Figures link to full-resolution images in `docs/assets/figures/`.
 
 When revising a reported result, update the displayed value in the HTML and the corresponding value in the [country CSV](data/countries.csv). Keep the citation in the page consistent with the [BibTeX download](citation.bib).
 
