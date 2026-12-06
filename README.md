@@ -1,7 +1,7 @@
 # Profile-Based Auditing of Domestic Violence Survey Selection Across South Asia
 
-**Mohammad Abu Obaida Mullick\*, Rezaur Rahman Ratul\*, Mymuna Nourin, and Md. Motaharul Islam**
-United International University, Dhaka, Bangladesh. \*Equal contribution.
+**Mohammad Abu Obaida Mullick\*, Rezaur Rahman Ratul\*, Mymuna Nourin, and Md. Motaharul Islam** </br>
+United International University, Dhaka, Bangladesh. </br> <i>\*Equal contribution.</i>
 
 [Project website](https://rrratul.github.io/Profile-Based-Auditing-of-Domestic-Violence-Survey-Selection-Across-South-Asia/) · [Paper on OpenReview](https://openreview.net/forum?id=nkB0jIzhvx) · [Paper PDF](docs/assets/paper.pdf) · [Research poster](docs/assets/poster.pdf) · [BibTeX](docs/citation.bib)
 
